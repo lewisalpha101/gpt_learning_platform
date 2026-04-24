@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 850px; margin: 40px auto; font-family: 'Inter', system-ui, -apple-system, sans-serif;">
+    
+    <div style="background: white; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); padding: 40px; text-align: center; margin-bottom: 30px; border-top: 8px solid #3498db;">
+        <h1 style="color: #2c3e50; margin-bottom: 8px;">Quiz Performance</h1>
+        <p style="color: #64748b; margin-bottom: 24px;">Section: <strong>{{ section.title }}</strong></p>
+        
+        <div style="display: inline-block; padding: 20px 40px; background: #f8fafc; border-radius: 50px; border: 2px solid #e2e8f0;">
+            <span style="font-size: 3.5rem; font-weight: 800; color: #1e293b;">{{ score }}</span>
+            <span style="font-size: 1.5rem; color: #94a3b8; margin: 0 5px;">/</span>
+            <span style="font-size: 1.5rem; font-weight: 600; color: #64748b;">{{ total }}</span>
+        </div>
+        
+        <p style="margin-top: 20px; font-size: 1.1rem; font-weight: 500; color: #475569;">
+            {% if score == total %}
+                🎉 Mastered! You got every question correct.
+            {% elif score >= total|add:"-1" %}
+                🥈 Great job! You're nearly there.
+            {% else %}
+                📚 Good effort. Review the notes below to improve.
+            {% endif %}
+        </p>
+    </div>
+
+    <div style="background: white; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 30px;">
+        <h2 style="color: #1e293b; font-size: 1.25rem; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+            Question Breakdown
+        </h2>
+
+        {% for item in results %}
+        <div style="margin-bottom: 20px; padding: 20px; border-radius: 12px; border: 1px solid {% if item.is_correct %}#bbf7d0{% else %}#fecaca{% endif %}; background: {% if item.is_correct %}#f0fdf4{% else %}#fef2f2{% endif %};">
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <span style="font-weight: bold; color: {% if item.is_correct %}#15803d{% else %}#b91c1c{% endif %};">
+                    {% if item.is_correct %}✓{% else %}✗{% endif %}
+                </span>
+                <div style="flex: 1;">
+                    <p style="margin: 0 0 12px 0; font-weight: 600; color: #1e293b; line-height: 1.5;">
+                        {{ item.question }}
+                    </p>
+                    
+                    <div style="display: flex; gap: 24px; font-size: 0.9rem;">
+                        <p style="margin: 0;">
+                            <strong style="color: #64748b;">Your Choice:</strong> 
+                            <span style="color: {% if item.is_correct %}#15803d{% else %}#b91c1c{% endif %}; font-weight: bold;">
+                                {{ item.user_choice|default:"Skipped" }}
+                            </span>
+                        </p>
+                        {% if not item.is_correct %}
+                        <p style="margin: 0;">
+                            <strong style="color: #64748b;">Correct Answer:</strong> 
+                            <span style="color: #15803d; font-weight: bold;">{{ item.correct }}</span>
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="{% url 'strand_detail' section.strand.id %}" 
+           style="display: inline-block; background: #1e293b; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            Return to Study Notes
+        </a>
+    </div>
+</div>
+{% endblock %}

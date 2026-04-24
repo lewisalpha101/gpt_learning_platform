@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; height: 80vh;">
+    <h2 style="color: #2c3e50; border-bottom: 2px solid #9b59b6; padding-bottom: 10px;">AI Academic Tutor</h2>
+
+    <div id="chat-window" style="flex-grow: 1; overflow-y: auto; background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e0e0e0;">
+        {% for chat in chat_history %}
+            <div style="margin-bottom: 15px; display: flex; flex-direction: column; {% if chat.role == 'user' %}align-items: flex-end;{% else %}align-items: flex-start;{% endif %}">
+                <div style="max-width: 75%; padding: 12px 16px; border-radius: 15px; font-size: 15px; line-height: 1.4;
+                    {% if chat.role == 'user' %} background: #9b59b6; color: white; border-bottom-right-radius: 2px;
+                    {% else %} background: white; color: #333; border: 1px solid #ddd; border-bottom-left-radius: 2px; {% endif %}">
+                    {{ chat.text }}
+                </div>
+                <small style="color: #bdc3c7; margin-top: 4px; font-size: 11px;">{{ chat.role|title }}</small>
+            </div>
+        {% empty %}
+            <p style="text-align: center; color: #95a5a6; margin-top: 50px;">Ask me anything about Computer Studies!</p>
+        {% endfor %}
+    </div>
+
+    <form method="POST" style="display: flex; gap: 10px;">
+        {% csrf_token %}
+        <input type="text" name="message" placeholder="Type your question here..." required 
+               style="flex-grow: 1; padding: 15px; border: 2px solid #eee; border-radius: 30px; outline: none; transition: 0.3s;"
+               onfocus="this.style.borderColor='#9b59b6'">
+        <button type="submit" style="background: #9b59b6; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-weight: bold;">
+            ➔
+        </button>
+    </form>
+</div>
+
+<script>
+    // Auto-scroll to bottom of chat
+    const chatWindow = document.getElementById('chat-window');
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+</script>
+{% endblock %}

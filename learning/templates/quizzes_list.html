@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: #2c3e50; margin: 0;">Available Quizzes</h1>
+        <span style="background: #e8f4fd; color: #3498db; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px;">
+            {{ quizzes|length }} Total
+        </span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        {% for quiz in quizzes %}
+        <div style="background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h3 style="margin-top: 0; color: #34495e;">{{ quiz.title }}</h3>
+                <p style="color: #7f8c8d; font-size: 14px; line-height: 1.5; margin-bottom: 20px;">
+                    {{ quiz.description|truncatewords:20 }}
+                </p>
+            </div>
+            
+            <div style="border-top: 1px solid #f8f9fa; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <small style="color: #bdc3c7;">Created: {{ quiz.created_at|date:"M d, Y" }}</small>
+                <a href="/quizzes/{{ quiz.id }}/" style="background: #3498db; color: white; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-weight: bold; font-size: 14px; transition: 0.3s;">
+                    Take Quiz
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 50px; background: #f9f9f9; border-radius: 12px; border: 2px dashed #ddd;">
+            <p style="color: #95a5a6; font-size: 18px;">No quizzes available yet. Check back soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

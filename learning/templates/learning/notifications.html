@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="margin: 0; color: #2c3e50;">Notifications</h1>
+        <span style="background: #3498db; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+            {{ notifications.count }} Total
+        </span>
+    </div>
+
+    {% for note in notifications %}
+    <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 15px; border-left: 5px solid {% if 'Milestone' in note.title %}#2ecc71{% else %}#3498db{% endif %}; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between;">
+            <h3 style="margin: 0 0 10px; color: #34495e;">{{ note.title }}</h3>
+            <small style="color: #95a5a6;">{{ note.created_at|timesince }} ago</small>
+        </div>
+        <p style="margin: 0; color: #7f8c8d; line-height: 1.5;">{{ note.message }}</p>
+    </div>
+    {% empty %}
+    <div style="text-align: center; padding: 50px; background: white; border-radius: 12px;">
+        <p style="color: #bdc3c7; font-size: 1.2rem;">All clear! No new notifications.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

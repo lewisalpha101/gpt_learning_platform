@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+        <div style="background: #2c3e50; height: 120px;"></div>
+        <div style="padding: 0 40px 40px; margin-top: -50px;">
+            <div style="background: #3498db; width: 100px; height: 100px; border-radius: 50%; border: 5px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                {{ user.username|first|upper }}
+            </div>
+            <h1 style="margin: 15px 0 5px;">{{ user.username }}</h1>
+            <p style="color: #7f8c8d; margin-bottom: 25px;">Student | Computer Studies & Media</p>
+            
+            <hr style="border: 0.5px solid #eee; margin-bottom: 25px;">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                    <h4 style="margin: 0; color: #7f8c8d;">Academic Email</h4>
+                    <p style="margin: 5px 0 0; font-weight: bold;">{{ user.email|default:"Not set" }}</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                    <h4 style="margin: 0; color: #7f8c8d;">Lessons Completed</h4>
+                    <p style="margin: 5px 0 0; font-weight: bold;">{{ lesson_count }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

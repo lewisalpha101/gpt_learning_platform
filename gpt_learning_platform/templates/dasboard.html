@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+
+<h2>📊 Student Dashboard</h2>
+
+<p>Total Quizzes Taken: {{ total }}</p>
+<p>Average Score: {{ average }}</p>
+
+<hr>
+
+<h3>Quiz History</h3>
+
+{% for h in history %}
+    <p>Score: {{ h.score }} / {{ h.total }}</p>
+{% empty %}
+    <p>No quizzes taken yet.</p>
+{% endfor %}
+
+<br>
+<a href="/quiz/">Take Another Quiz</a>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate New Lesson</title>
+</head>
+<body>
+    <h2>Study Portal: Generate Lesson</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="topic">Lesson Topic (e.g., Computer software):</label><br>
+        <input type="text" name="topic" required><br><br>
+
+        <label for="competency">Competency/Level (e.g., Beginner):</label><br>
+        <input type="text" name="competency" required><br><br>
+
+        <button type="submit">Generate Study Content</button>
+    </form>
+    <br>
+    <a href="{% url 'learning:dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

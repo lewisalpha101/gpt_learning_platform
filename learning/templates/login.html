@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Learning Platform</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f4f4f9; }
+        .login-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .errorlist { color: red; list-style: none; padding: 0; }
+        .messages { color: green; font-weight: bold; margin-bottom: 1rem; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background: #0056b3; }
+        .signup-link { margin-top: 1rem; display: block; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Sign In</h2>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="errorlist">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div style="margin-bottom: 1rem;">
+            {{ form.as_p }}
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+   <a href="{% url 'learning:signup' %}" class="signup-link">Don't have an account? Sign up</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+@login_required
+def lesson_view(request):
+    if request.method == 'POST':
+        topic = request.POST.get('topic')
+        competency = request.POST.get('competency')
+
+        # 1. Call Gemini
+        ai_data = generate_ai_content(topic, competency)
+
+        # 2. Save Lesson to Database
+        lesson = Lesson.objects.create(
+            user=request.user,
+            title=topic,
+            content=ai_data['lesson_content']
+        )
+
+        # 3. Save Questions to Database
+        for q in ai_data['questions']:
+            Question.objects.create(
+                lesson=lesson,
+                question_text=q['text'],
+                choice_a=q['a'], choice_b=q['b'],
+                choice_c=q['c'], choice_d=q['d'],
+                correct_answer=q['answer']
+            )
+
+        return redirect(f'/quiz/{lesson.id}/')
+
+    return render(request, 'learning/lesson_form.html')

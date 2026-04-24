@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Quiz</title>
+    <style>
+        .result-item.correct { background-color: #e6fffa; }
+        .result-item.incorrect { background-color: #fff5f5; }
+    </style>
+</head>
+<body>
+
+<h2>AI Quiz Generator</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="topic" placeholder="Enter topic">
+    <button type="submit">Generate Quiz</button>
+</form>
+
+{% if quiz %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for q in quiz %}
+    {% for q in questions %}
+    <h3>{{ q.question_text }}</h3>
+    <input type="radio" name="question_{{ q.id }}" value="A"> {{ q.choice_a }} <br>
+    <input type="radio" name="question_{{ q.id }}" value="B"> {{ q.choice_b }} <br>
+    <input type="radio" name="question_{{ q.id }}" value="C"> {{ q.choice_c }} <br>
+    <input type="radio" name="question_{{ q.id }}" value="D"> {{ q.choice_d }} <br>
+{% endfor %}
+        <p><strong>{{ q.question }}</strong></p>
+
+        {% for key, value in q.options.items %}
+            <label>
+                <input type="radio" name="q{{ forloop.counter0 }}" value="{{ key }}">
+                {{ key }}. {{ value }}
+            </label><br>
+        {% endfor %}
+
+        <br>
+    {% endfor %}
+
+    <button type="submit" name="submit_answers">Submit Answers</button>
+</form>
+
+{% endif %}
+
+<hr>
+
+{% if score is not None %}
+    <h2>Quiz Results: {{ percent }}%</h2>
+
+<div class="results-container">
+    {% for item in results %}
+        <div class="result-item {% if item.is_correct %}correct{% else %}incorrect{% endif %}"
+             style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;">
+            
+            <p><strong>Question:</strong> {{ item.question }}</p>
+            
+            <p>
+                <strong>Your Answer:</strong> {{ item.user_text }} 
+                {% if item.is_correct %} ✅ {% else %} ❌ {% endif %}
+            </p>
+
+            {% if not item.is_correct %}
+                <p style="color: green;">
+                    <strong>Correct Answer:</strong> {{ item.correct_text }}
+                </p>
+            {% endif %}
+        </div>
+        <h3>Detailed Breakdown:</h3>
+
+{% if results %}
+    <ul>
+    {% for item in results %}
+        {% if item.is_correct %}
+        <li style="border-left: 5px solid green; padding-left: 10px; margin-bottom: 15px;">
+        {% else %}
+        <li style="border-left: 5px solid red; padding-left: 10px; margin-bottom: 15px;">
+        {% endif %}
+            <p><strong>Q:</strong> {{ item.question }}</p>
+            <p>Your Answer: {{ item.user_text }} 
+                {% if item.is_correct %} (Correct! ✅) {% else %} (Wrong! ❌) {% endif %}
+            </p>
+            {% if not item.is_correct %}
+                <p>Correct Answer was: {{ item.correct_text }}</p>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No results found. Did you submit the form?</p>
+{% endif %}
+    {% endfor %}
+</div>
+
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+{% endif %}
+
+</body>
+</html>

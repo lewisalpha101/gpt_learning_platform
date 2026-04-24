@@ -1,0 +1,52 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">Account Settings</h2>
+
+    <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h4 style="margin-top:0;">Interface Preferences</h4>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Dark Mode</span>
+            <button onclick="toggleDarkMode()" id="themeBtn" style="padding: 8px 15px; border-radius: 20px; border: 1px solid #ccc; cursor: pointer;">
+                Off
+            </button>
+        </div>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h4 style="margin-top:0;">Notifications</h4>
+        <form action="/settings/update/" method="POST">
+            {% csrf_token %}
+            <label style="display: flex; align-items: center; cursor: pointer;">
+                <input type="checkbox" name="email_alerts" style="margin-right: 10px;">
+                Receive email updates for new assignments
+            </label>
+            <button type="submit" style="margin-top: 15px; background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">
+                Save Preferences
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleDarkMode() {
+        const body = document.body;
+        const btn = document.getElementById('themeBtn');
+        body.classList.toggle('dark-theme');
+        
+        if(body.classList.contains('dark-theme')) {
+            body.style.backgroundColor = '#1a252f';
+            body.style.color = '#ecf0f1';
+            btn.innerText = 'On';
+            btn.style.background = '#3498db';
+        } else {
+            body.style.backgroundColor = '#f4f7f6';
+            body.style.color = '#333';
+            btn.innerText = 'Off';
+            btn.style.background = '#fff';
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h1 style="color: #2c3e50; margin-bottom: 10px;">{{ quiz.title }}</h1>
+    <p style="color: #7f8c8d; margin-bottom: 30px;">{{ quiz.description }}</p>
+
+    <form id="quizForm" method="POST" action="{% url 'evaluate_answers' %}">
+        {% csrf_token %}
+        <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
+
+        {% for question in questions %}
+        <div class="question-block" style="background: white; border: 1px solid #ddd; border-radius: 10px; padding: 20px; margin-bottom: 25px; transition: 0.3s;">
+            <p style="font-size: 18px; font-weight: 600; color: #34495e; margin-top: 0;">
+                {{ forloop.counter }}. {{ question.text }}
+            </p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="radio" name="question_{{ question.id }}" value="A" style="width: 18px; height: 18px;"> 
+                    {{ question.option_a }}
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="radio" name="question_{{ question.id }}" value="B" style="width: 18px; height: 18px;"> 
+                    {{ question.option_b }}
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="radio" name="question_{{ question.id }}" value="C" style="width: 18px; height: 18px;"> 
+                    {{ question.option_c }}
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                    <input type="radio" name="question_{{ question.id }}" value="D" style="width: 18px; height: 18px;"> 
+                    {{ question.option_d }}
+                </label>
+            </div>
+            <p class="error-msg" style="color: #e74c3c; font-size: 14px; margin-top: 10px; display: none; font-weight: bold;">
+                ⚠️ Please select an answer for this question.
+            </p>
+        </div>
+        {% endfor %}
+
+        <button type="submit" style="width: 100%; background: #3498db; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s;"
+                onmouseover="this.style.background='#2980b9'" onmouseout="this.style.background='#3498db'">
+            Submit My Answers
+        </button>
+    </form>
+</div>
+
+<script>
+document.getElementById('quizForm').addEventListener('submit', function(event) {
+    const questions = document.querySelectorAll('.question-block');
+    let allValid = true;
+    let firstMissing = null;
+
+    questions.forEach((block) => {
+        // Find if ANY radio in this specific block is checked
+        const isChecked = block.querySelector('input[type="radio"]:checked');
+        const errorText = block.querySelector('.error-msg');
+
+        if (!isChecked) {
+            allValid = false;
+            // Visual feedback
+            block.style.borderColor = "#e74c3c";
+            block.style.boxShadow = "0 0 8px rgba(231, 76, 60, 0.2)";
+            errorText.style.display = "block";
+            
+            if (!firstMissing) firstMissing = block;
+        } else {
+            // Reset styles if fixed
+            block.style.borderColor = "#ddd";
+            block.style.boxShadow = "none";
+            errorText.style.display = "none";
+        }
+    });
+
+    if (!allValid) {
+        // This is the line that actually stops the submission
+        event.preventDefault();
+        
+        // Scroll to first error for better UX
+        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+});
+</script>
+{% endblock %}

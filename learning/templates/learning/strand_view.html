@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 850px; margin: 0 auto; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <header style="border-bottom: 3px solid #3498db; margin-bottom: 40px; padding-bottom: 10px;">
+        <h1 style="color: #2c3e50; margin: 0;">{{ strand.name }}</h1>
+        <p style="color: #7f8c8d; font-size: 1.1em;">Master this topic through detailed notes and review questions.</p>
+    </header>
+
+    {% for question in section.question_set.all %}
+    <p><strong>Q:</strong> {{ question.text }}</p>
+        <div style="padding: 40px;">
+            <h2 style="color: #2980b9; margin-top: 0; border-left: 5px solid #3498db; padding-left: 15px;">
+                {{ section.title }}
+            </h2>
+            <div class="notes-content" style="line-height: 1.8; color: #444; font-size: 17px;">
+                {{ section.content|safe }}
+            </div>
+        </div>
+
+        <div style="background: #fdfcfe; padding: 40px; border-top: 2px dashed #e0d4e8;">
+            <h3 style="color: #8e44ad; margin-top: 0;">📝 Review Questions</h3>
+            <form method="POST" action="{% url 'learning:evaluate_answers' %}"
+                {% csrf_token %}
+                <input type="hidden" name="section_id" value="{{ section.id }}">
+                
+                {% for question in section.questions.all %}
+                <div class="question-unit" style="margin-bottom: 25px;">
+                    <p style="font-weight: 600; color: #2c3e50;">{{ forloop.counter }}. {{ question.text }}</p>
+                    <div style="display: grid; gap: 10px; margin-left: 10px;">
+                        <label style="cursor: pointer;"><input type="radio" name="q_{{ question.id }}" value="A" required> {{ question.option_a }}</label>
+                        <label style="cursor: pointer;"><input type="radio" name="q_{{ question.id }}" value="B"> {{ question.option_b }}</label>
+                        <label style="cursor: pointer;"><input type="radio" name="q_{{ question.id }}" value="C"> {{ question.option_c }}</label>
+                        <label style="cursor: pointer;"><input type="radio" name="q_{{ question.id }}" value="D"> {{ question.option_d }}</label>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <button type="submit" style="background: #27ae60; color: white; border: none; padding: 12px 25px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                    Submit & Unlock Next Section
+                </button>
+            </form>
+        </div>
+    </section>
+    {% empty %}
+    <div style="text-align: center; padding: 100px 20px;">
+        <div style="font-size: 50px;">🤖</div>
+        <h2>Initializing AI Tutor...</h2>
+        <p>We are generating your personalized study notes. Please refresh in a few seconds.</p>
+        <button onclick="location.reload()" style="background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer;">
+            Check Progress
+        </button>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

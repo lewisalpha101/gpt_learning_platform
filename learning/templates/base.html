@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Learning Portal</title>
+    <style>
+        /* 1. LAYOUT: Keeps sidebar and content side-by-side */
+        body {
+            margin: 0;
+            display: flex;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7f6;
+        }
+
+        /* 2. SIDEBAR: Fixed to the left side */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            padding: 20px;
+            font-size: 20px;
+            text-align: center;
+            background-color: #1a252f;
+            margin: 0;
+            color: #3498db;
+        }
+
+        /* 3. MAIN CONTENT: Pushed right by the sidebar width */
+        .main-content {
+            margin-left: 260px; 
+            flex-grow: 1;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 4. NAVIGATION LINKS: CSS only, no Django tags needed */
+        .sidebar a, .logout-btn {
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #bdc3c7;
+            display: block;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background-color: #34495e;
+            color: #3498db;
+        }
+
+        .sidebar-label {
+            padding: 15px 25px 5px 25px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #7f8c8d;
+        }
+
+        hr { border: 0.5px solid #3e4f5f; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>CS PORTAL</h2>
+        
+        <a href="/">🏠 Dashboard</a>
+        <a href="/notifications/">🔔 Notifications</a>
+        <a href="/ai-tutor/">🤖 AI Tutor</a>
+
+        <hr>
+
+        {% if user.userprofile.role == 'teacher' %}
+            <p class="sidebar-label">Teacher Tools</p>
+            <a href="/teacher/">📊 Learner Progress</a>
+            <a href="/teacher/upload/">📤 Upload Content</a>
+        {% elif user.userprofile.role == 'parent' %}
+            <p class="sidebar-label">Parent Tools</p>
+            <a href="/parent/progress/">📈 Child's Stats</a>
+        {% else %}
+            <p class="sidebar-label">Student Tools</p>
+            <a href="/subjects/">📚 My Subjects</a>
+            <a href="/quizzes/">📝 Take Quiz</a>
+        {% endif %}
+
+        <hr>
+
+        <a href="/profile/">👤 Profile</a>
+        <a href="/settings/">⚙️ Settings</a>
+        
+        <div style="margin-top: auto; padding-bottom: 20px;">
+            <form action="/logout/" method="post">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">🚪 Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

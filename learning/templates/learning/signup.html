@@ -1,0 +1,21 @@
+<div class="auth-container">
+    <h2>Create New Account</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 10px;">
+                <strong>Please correct the following errors:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-sections">
+            {{ form.as_p }} </div>
+
+        <button type="submit" class="btn">Register Account</button>
+    </form>
+
+    <a href="{% url 'learning:login' %}">Log in here</a>
+</div>

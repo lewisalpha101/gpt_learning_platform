@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz: {{ lesson.title }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .question-box { background: #f9f9f9; padding: 20px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        .btn { background: #28a745; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Lesson: {{ lesson.title }}</h1>
+    <div class="content">
+        <h3>Study Material:</h3>
+        <p>{{ lesson.content|linebreaks }}</p>
+    </div>
+
+    <hr>
+
+    <h2>Knowledge Check</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% for q in questions %}
+            <div class="question-box">
+                <p><strong>Question {{ forloop.counter }}:</strong> {{ q.question_text }}</p>
+                
+                <input type="radio" name="question_{{ q.id }}" value="A" id="q{{ q.id }}a" required>
+                <label for="q{{ q.id }}a">{{ q.choice_a }}</label><br>
+
+                <input type="radio" name="question_{{ q.id }}" value="B" id="q{{ q.id }}b">
+                <label for="q{{ q.id }}b">{{ q.choice_b }}</label><br>
+
+                <input type="radio" name="question_{{ q.id }}" value="C" id="q{{ q.id }}c">
+                <label for="q{{ q.id }}c">{{ q.choice_c }}</label><br>
+
+                <input type="radio" name="question_{{ q.id }}" value="D" id="q{{ q.id }}d">
+                <label for="q{{ q.id }}d">{{ q.choice_d }}</label><br>
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn">Submit Quiz for Grading</button>
+    </form>
+</body>
+</html>

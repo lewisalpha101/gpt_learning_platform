@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 class="fw-bold">Teacher Dashboard</h2>
+            <p class="text-muted">Computer Studies | CBE Progress Monitoring</p>
+        </div>
+        <div class="col-md-6 text-end">
+            <div class="btn-group">
+                <a href="/teacher/upload/" class="btn btn-primary">➕ New Content</a>
+                <a href="/teacher/announcements/" class="btn btn-outline-primary">📢 Notify Class</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3" style="border-left: 5px solid #3498db !important;">
+                <small class="text-uppercase fw-bold text-muted">Active Students</small>
+                <h2 class="mb-0">{{ total_students }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3" style="border-left: 5px solid #e74c3c !important;">
+                <small class="text-uppercase fw-bold text-muted">Ungraded Quizzes</small>
+                <h2 class="mb-0 text-danger">{{ pending_quizzes }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3" style="border-left: 5px solid #2ecc71 !important;">
+                <small class="text-uppercase fw-bold text-muted">Avg. Mastery</small>
+                <h2 class="mb-0">68%</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3" style="border-left: 5px solid #f1c40f !important;">
+                <small class="text-uppercase fw-bold text-muted">Content Views</small>
+                <h2 class="mb-0">142</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Learner Progress Tracker</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Learner</th>
+                            <th>Target Strand</th>
+                            <th>Mastery Level</th>
+                            <th class="text-end pe-4">Control</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                        {{ student.username|first|upper }}
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ student.get_full_name|default:student.username }}</div>
+                                        <small class="text-muted">Last active: 2 hours ago</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge rounded-pill bg-light text-dark border">Computational Thinking</span></td>
+                            <td>
+                                <div class="progress" style="height: 6px; width: 150px;">
+                                    <div class="progress-bar bg-success" style="width: 70%"></div>
+                                </div>
+                                <small class="text-muted">Level: Proficient</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="/teacher/student/{{ student.id }}/" class="btn btn-sm btn-outline-primary">Assess</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
